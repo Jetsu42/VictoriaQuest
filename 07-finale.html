@@ -19,9 +19,9 @@
             <div id="letter-delivery" class="letter-delivery" data-art="letter"></div>
           </div>
         </div>
-        <p class="story-copy" id="storyCopy">
+        <!--<p class="story-copy" id="storyCopy">
           The package is nowhere in sight, but a letter waits on the step.
-        </p>
+        </p>-->
         <button class="letter" id="letter" type="button">
           <span class="letter-front">
             <span class="letter-art" data-art="letter"></span>
@@ -34,7 +34,7 @@
             <strong>Dear Victoria,</strong>
             <br><br>
             You bring warmth, wonder, and just the right amount of magic to every day.
-            This little wizard kept the quest going, but the real treasure has always been you.
+            My little wizard kept the quest going, but the real treasure has always been you.
             <br><br>
             With love,
             <br>Cameron
@@ -56,7 +56,12 @@
     const noticeButton = document.getElementById("noticeButton");
     const shedNote = document.getElementById("shedNote");
     const deliveryLetter = document.getElementById("letter-delivery");
+    let opened = false;
     letter.addEventListener("click", () => {
+      if (opened) {
+        return;
+      }
+      opened = true;
       letter.classList.add("open");
       noticeButton.hidden = false;
       deliveryLetter.setAttribute('data-art', 'openLetter');

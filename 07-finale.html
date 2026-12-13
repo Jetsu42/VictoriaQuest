@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Final Delivery</title>
+  <link rel="stylesheet" href="quest.css">
+  <link rel="stylesheet" href="quest-theme.css">
+</head>
+<body data-step="6">
+  <main class="page">
+    <section class="quest-shell">
+      <p class="eyebrow">Quest Complete</p>
+      <h1>A Note for Victoria</h1>
+      <div class="card">
+        <div class="story-art" id="storyArt">
+          <div class="final-art">
+            <div class="hero-delivery" data-art="hero"></div>
+            <div class="letter-delivery" data-art="letter"></div>
+          </div>
+        </div>
+        <p class="story-copy" id="storyCopy">
+          The wizard reaches Victoria's door. The package is nowhere in sight, but a letter waits on the step.
+        </p>
+        <button class="letter" id="letter" type="button">
+          <span class="letter-front">
+            <span class="letter-art" data-art="letter"></span>
+            <span>
+              <strong>For Victoria</strong>
+              A letter from Cameron was left at the door.
+            </span>
+          </span>
+          <span class="delivery-slip" id="deliverySlip">
+            <strong>Dear Victoria,</strong>
+            <br><br>
+            You bring warmth, wonder, and just the right amount of magic to every day.
+            This little wizard kept the quest going, but the real treasure has always been you.
+            <br><br>
+            With love,
+            <br>Cameron
+          </span>
+        </button>
+        <button class="primary notice-button" id="noticeButton" type="button" hidden>
+          A missed delivery note slips out
+        </button>
+        <div class="shed-note" id="shedNote" hidden>
+          MISSED DELIVERY NOTE<br>
+          Your package is in the <strong>SHED</strong>!
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="quest-art.js"></script>
+  <script>
+    const letter = document.getElementById("letter");
+    const noticeButton = document.getElementById("noticeButton");
+    const shedNote = document.getElementById("shedNote");
+    letter.addEventListener("click", () => {
+      letter.classList.add("open");
+      noticeButton.hidden = false;
+    });
+    noticeButton.addEventListener("click", () => {
+      noticeButton.hidden = true;
+      shedNote.hidden = false;
+    });
+  </script>
+</body>
+</html>

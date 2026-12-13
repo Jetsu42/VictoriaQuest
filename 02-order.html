@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chapter I - The Clue</title>
+  <link rel="stylesheet" href="quest.css">
+  <link rel="stylesheet" href="quest-theme.css">
+</head>
+<body data-step="1" data-success-title="The clue is ORDER" data-success-text="A delivery is waiting to be understood." data-next-url="03-strands.html">
+  <main class="page">
+    <section class="quest-shell">
+      <p class="eyebrow">Chapter I</p>
+      <h1>Find the five-letter clue</h1>
+      <div class="card">
+        <div class="scene-banner">
+          <div class="mini-art" data-art="hero"></div>
+          <div>
+            <strong>The guild ledger is locked.</strong>
+            <p>Speak the right word to uncover Victoria's mysterious request.</p>
+          </div>
+        </div>
+        <div class="wordle-grid" data-wordle-grid></div>
+        <form class="wordle-form" data-wordle-form>
+          <input data-wordle-input name="guess" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Five letter guess" placeholder="?????">
+          <button class="primary" type="submit">Enter</button>
+        </form>
+        <p class="message" data-wordle-message></p>
+      </div>
+    </section>
+  </main>
+  <script src="quest.js"></script>
+  <script src="quest-art.js"></script>
+  <script>initWordle("ORDER");</script>
+</body>
+</html>

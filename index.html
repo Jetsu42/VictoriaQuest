@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Victoria's Quest</title>
+  <link rel="stylesheet" href="quest.css">
+  <link rel="stylesheet" href="quest-theme.css">
+</head>
+<body data-step="0">
+  <main class="page">
+    <section class="quest-shell">
+      <p class="eyebrow">A Present for Victoria</p>
+      <h1>Victoria's Quest</h1>
+      <div class="card">
+        <div class="hero-stage">
+          <div class="sun-disc"></div>
+          <div class="art" data-art="hero"></div>
+        </div>
+        <p class="quest-dialogue" id="questText">A gentle rustle rises from the forest...</p>
+        <button class="primary" id="acceptQuest" type="button">Accept the Quest</button>
+      </div>
+    </section>
+  </main>
+  <script src="quest-art.js"></script>
+  <script>
+    const questText = document.getElementById("questText");
+    const button = document.getElementById("acceptQuest");
+    let accepted = false;
+    questText.animate(
+      [{opacity: 0, transform: "translateY(8px)"}, {opacity: 1, transform: "translateY(0)"}],
+      {duration: 900, fill: "both"}
+    );
+    button.addEventListener("click", () => {
+      if (accepted) {
+        window.location.href = "02-order.html";
+        return;
+      }
+      accepted = true;
+      questText.textContent = "The forest wizard bows. A five-letter clue waits ahead.";
+      button.textContent = "Begin";
+    });
+  </script>
+</body>
+</html>

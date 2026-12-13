@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chapter IV - Fight Fire with Family</title>
+  <link rel="stylesheet" href="quest.css">
+  <link rel="stylesheet" href="quest-theme.css">
+</head>
+<body data-step="4">
+  <main class="page">
+    <section class="quest-shell">
+      <p class="eyebrow">Fight fire with family!</p>
+      <h1>Defeat the Drama Dragon</h1>
+      <div class="battle-console">
+        <div class="enemy-hud">
+          <div class="hud-name">
+            <strong>DRAMA DRAGON</strong>
+            <small>BOSS • LV. 4</small>
+          </div>
+          <strong>HP</strong>
+          <div class="boss-hp-track" id="hpRow" aria-label="Dragon health">
+            <span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span>
+          </div>
+        </div>
+        <div class="battle-stage" id="battleStage">
+          <div class="battle-hero" data-art="hero"></div>
+          <div class="battle-dragon" data-art="dragon"></div>
+        </div>
+        <div class="party-hud">
+          <div class="hud-name">
+            <strong>VICTORIA'S PARTY</strong>
+            <small>Recruit family allies</small>
+          </div>
+          <div class="party-slots" aria-label="Family party">
+            <span class="party-slot">?</span>
+            <span class="party-slot">?</span>
+            <span class="party-slot">?</span>
+            <span class="party-slot">?</span>
+          </div>
+        </div>
+        <div class="battle-log" id="battleLog">Find a matching set to cast a family spell.</div>
+      </div>
+      <div class="card">
+        <div class="connections-grid" id="connectionsGrid"></div>
+      </div>
+    </section>
+  </main>
+  <script src="quest.js"></script>
+  <script src="quest-art.js"></script>
+  <script>
+    const groups = [
+      {name:"Matilda", attack:"Pigeon Post Barrage", items:["Pigeon","Bread","Cruising","Spices"]},
+      {name:"Cameron", attack:"Coffee Comet", items:["Coffee","Burrito","Games","Dog"]},
+      {name:"Sophia", attack:"Gummy Glitter Dance", items:["Kitten","Dancing","Dresses","Gummy"]},
+      {name:"Evelyn", attack:"Unicorn Art Beam", items:["Unicorn","Reading","Art","Candy"]}
+    ];
+    const items = [
+      "Dancing","Spices","Coffee","Unicorn",
+      "Bread","Gummy","Games","Pigeon",
+      "Candy","Burrito","Dresses","Cruising",
+      "Reading","Kitten","Dog","Art"
+    ];
+    const grid = document.getElementById("connectionsGrid");
+    const message = document.getElementById("battleLog");
+    const battleStage = document.getElementById("battleStage");
+    const partySlots = [...document.querySelectorAll(".party-slot")];
+    let selected = [];
+    let hp = 4;
+    items.forEach((item,index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "connection-item";
+      button.textContent = item;
+      button.dataset.item = item;
+      grid.appendChild(button);
+    });
+    grid.addEventListener("click", event => {
+      const button = event.target.closest(".connection-item");
+      if (!button || button.classList.contains("solved")) return;
+      if (button.classList.contains("selected")) {
+        button.classList.remove("selected");
+        selected = selected.filter(v => v !== button);
+      } else if (selected.length < 4) {
+        button.classList.add("selected");
+        selected.push(button);
+      }
+      if (selected.length === 4) checkSet();
+    });
+    function checkSet() {
+      const names = selected.map(b => b.dataset.item);
+      const match = groups.find(g => g.items.every(v => names.includes(v)));
+      if (match) {
+        selected.forEach(b => {
+          b.classList.remove("selected");
+          b.classList.add("solved");
+        });
+        hp--;
+        document.querySelectorAll(".boss-hp-track .hp")[hp]?.classList.add("empty");
+        const groupIndex = groups.indexOf(match);
+        partySlots[groupIndex].textContent = match.name[0];
+        partySlots[groupIndex].title = match.name;
+        partySlots[groupIndex].classList.add("joined");
+        message.textContent = match.name + " joins the party and casts " + match.attack + "!";
+        battleStage.classList.remove("hero-cast", "dragon-hit");
+        void battleStage.offsetWidth;
+        battleStage.classList.add("hero-cast", "dragon-hit");
+        setTimeout(() => battleStage.classList.remove("hero-cast", "dragon-hit"), 650);
+        selected = [];
+        if (hp === 0) {
+          battleStage.classList.add("victory");
+          message.textContent = "Critical hit! The Drama Dragon has been defeated.";
+          setTimeout(() => showSuccess(
+            "The dragon is defeated!",
+            "The whole party cleared the way to Victoria's prize.",
+            "06-prize.html"
+          ), 900);
+        }
+      } else {
+        selected.forEach(b => b.classList.add("shake"));
+        message.textContent = "The spell fizzles. Those four do not belong to the same ally.";
+        setTimeout(() => selected.forEach(b => b.classList.remove("selected","shake")), 330);
+        selected = [];
+      }
+    }
+  </script>
+</body>
+</html>

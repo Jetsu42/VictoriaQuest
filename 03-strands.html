@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chapter II - Grounded Living</title>
+  <link rel="stylesheet" href="quest.css">
+  <link rel="stylesheet" href="quest-theme.css">
+</head>
+<body data-step="2">
+  <main class="page">
+    <section class="quest-shell">
+      <p class="eyebrow">Slow Down...</p>
+      <div class="card">
+        <div class="scene-banner">
+          <div class="mini-art" data-art="hero"></div>
+          <div>
+            <strong>A trail of favorite things...</strong>
+            <p>Link neighboring letters to reveal what belongs in this peaceful parcel.</p>
+          </div>
+        </div>
+        <div class="strands-grid" id="strandsGrid" aria-label="Strands puzzle grid"></div>
+        <p class="message" id="strandsMessage">Drag through adjacent letters to uncover the words.</p>
+      </div>
+    </section>
+  </main>
+  <script src="quest.js"></script>
+  <script src="quest-art.js"></script>
+  <script>
+    const gridLetters = [
+      "S","S","O","I","A","P",
+      "N","A","A","P","N","N",
+      "E","L","C","T","R","E",
+      "Z","Z","K","A","E","O",
+      "U","P","Y","F","F","C",
+      "N","D","E","D","L","I",
+      "U","G","A","M","E","V",
+      "O","R","G","G","N","I"
+    ];
+    const words = {
+      COFFEE: [[4,5],[3,5],[4,4],[4,3],[3,4],[2,5]],
+      PAINT: [[0,5],[0,4],[0,3],[1,4],[2,3]],
+      SOAP: [[0,1],[0,2],[1,2],[1,3]],
+      SNACK: [[0,0],[1,0],[1,1],[2,2],[3,2]],
+      PUZZLE: [[4,1],[4,0],[3,0],[3,1],[2,1],[2,0]],
+      YARN: [[4,2],[3,3],[2,4],[1,4]],
+      GAME: [[6,1],[6,2],[6,3],[5,2]]
+    };
+    const grid = document.getElementById("strandsGrid");
+    const found = new Set();
+    let selection = [];
+    let selecting = false;
+    let dragMoved = false;
+    let suppressClick = false;
+    const spanagramIndexes = [
+      30,31,32,33,34,35,
+      36,41,
+      42,43,44,45,46,47
+    ];
+
+    gridLetters.forEach((letter, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "strand-cell";
+      button.textContent = letter;
+      button.dataset.index = index;
+      const row = Math.floor(index / 6);
+      const col = index % 6;
+      grid.appendChild(button);
+    });
+
+    function adj(a,b) {
+      const ar=Math.floor(a/6), ac=a%6, br=Math.floor(b/6), bc=b%6;
+      return Math.abs(ar-br)<=1 && Math.abs(ac-bc)<=1;
+    }
+    function clearSelection() {
+      selection.forEach(i => grid.children[i].classList.remove("selected"));
+      selection = [];
+    }
+    grid.addEventListener("pointerdown", event => {
+      const cell = event.target.closest(".strand-cell");
+      if (!cell) return;
+      selecting = true;
+      dragMoved = false;
+      const i = Number(cell.dataset.index);
+      if (selection.length === 0 || !adj(selection[selection.length - 1], i)) {
+        clearSelection();
+        selection.push(i);
+      } else if (!selection.includes(i)) {
+        selection.push(i);
+      }
+      grid.children[i].classList.add("selected");
+    });
+    grid.addEventListener("pointermove", event => {
+      if (!selecting) return;
+      const el = document.elementFromPoint(event.clientX, event.clientY)?.closest(".strand-cell");
+      if (!el) return;
+      const i = Number(el.dataset.index);
+      if (!selection.includes(i) && adj(selection[selection.length-1], i)) {
+        dragMoved = true;
+        selection.push(i);
+        el.classList.add("selected");
+      }
+    });
+    grid.addEventListener("pointerup", event => {
+      selecting = false;
+      evaluateSelection(dragMoved);
+      if (dragMoved) {
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 100);
+      }
+    });
+    grid.addEventListener("click", event => {
+      if (suppressClick) return;
+      if (event.pointerType && event.pointerType !== "mouse") return;
+      const cell = event.target.closest(".strand-cell");
+      if (!cell) return;
+      const i = Number(cell.dataset.index);
+      if (selection.includes(i)) return;
+      if (selection.length === 0 || adj(selection[selection.length - 1], i)) {
+        selection.push(i);
+        cell.classList.add("selected");
+        evaluateSelection(false);
+      } else {
+        clearSelection();
+        selection.push(i);
+        cell.classList.add("selected");
+      }
+    });
+
+    function canonicalLetterCount(text) {
+      return [...text].sort().join("");
+    }
+
+    function evaluateSelection(clearAfterMiss) {
+      const letters = selection.map(i => grid.children[i].textContent).join("");
+      let match = null;
+
+      Object.keys(words).forEach(word => {
+        if (
+          !found.has(word) &&
+          selection.length === word.length &&
+          canonicalLetterCount(letters) === canonicalLetterCount(word)
+        ) {
+          match = word;
+        }
+      });
+
+      if (!match &&
+          !found.has("GROUNDLIVING") &&
+          selection.length === 14 &&
+          selection.every(i => spanagramIndexes.includes(i)) &&
+          canonicalLetterCount(letters) === canonicalLetterCount("GROUNDEDLIVING")) {
+        match = "GROUNDLIVING";
+      }
+
+      if (match) {
+        found.add(match);
+        selection.forEach(i => grid.children[i].classList.add("found"));
+        document.getElementById("strandsMessage").textContent =
+          match === "GROUNDLIVING" ? "Grounded Living found!" : match + " found!";
+        if (found.size === 8) {
+          setTimeout(() => showSuccess(
+            "Slow Down... solved",
+            "Grounded Living reveals a delivery that needs protection.",
+            "04-drama.html"
+          ), 500);
+        }
+        clearSelection();
+      } else if (clearAfterMiss) {
+        clearSelection();
+      }
+    }
+  </script>
+</body>
+</html>

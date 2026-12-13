@@ -78,19 +78,36 @@
       selection = [];
     }
     grid.addEventListener("pointerdown", event => {
-      const cell = event.target.closest(".strand-cell");
-      if (!cell) return;
-      selecting = true;
-      dragMoved = false;
-      const i = Number(cell.dataset.index);
-      if (selection.length === 0 || !adj(selection[selection.length - 1], i)) {
+    const cell = event.target.closest(".strand-cell");
+    if (!cell) return;
+    selecting = true;
+    dragMoved = false;
+    const i = Number(cell.dataset.index);
+
+    // 1. If tapping a letter that is ALREADY selected:
+    if (selection.includes(i)) {
+      if (selection[selection.length - 1] === i) {
+        // Tapped the last letter twice: clear the whole selection
         clearSelection();
-        selection.push(i);
-      } else if (!selection.includes(i)) {
-        selection.push(i);
+        selecting = false; // Prevent pointerup from re-evaluating
+      } else {
+        // Tapped an earlier letter in the chain: backtrack to that letter
+        const cutIndex = selection.indexOf(i);
+        const removed = selection.splice(cutIndex + 1);
+        removed.forEach(idx => grid.children[idx].classList.remove("selected"));
       }
-      grid.children[i].classList.add("selected");
-    });
+      return;
+    }
+
+    // 2. Normal selection logic:
+    if (selection.length === 0 || !adj(selection[selection.length - 1], i)) {
+      clearSelection();
+      selection.push(i);
+    } else {
+      selection.push(i);
+    }
+    grid.children[i].classList.add("selected");
+  });
     grid.addEventListener("pointermove", event => {
       if (!selecting) return;
       const el = document.elementFromPoint(event.clientX, event.clientY)?.closest(".strand-cell");

@@ -16,7 +16,7 @@
         <div class="story-art" id="storyArt">
           <div class="final-art">
             <!--<div class="hero-delivery" data-art="hero"></div>-->
-            <div class="letter-delivery" data-art="letter"></div>
+            <div id="letter-delivery" class="letter-delivery" data-art="letter"></div>
           </div>
         </div>
         <p class="story-copy" id="storyCopy">
@@ -55,9 +55,12 @@
     const letter = document.getElementById("letter");
     const noticeButton = document.getElementById("noticeButton");
     const shedNote = document.getElementById("shedNote");
+    const deliveryLetter = document.getElementById("letter-delivery");
     letter.addEventListener("click", () => {
       letter.classList.add("open");
       noticeButton.hidden = false;
+      deliveryLetter.setAttribute('data-art', 'openLetter');
+      renderQuestArt();
     });
     noticeButton.addEventListener("click", () => {
       noticeButton.hidden = true;

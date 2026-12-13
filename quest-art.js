@@ -57,14 +57,75 @@ const questArt = {
       </g>
     </svg>`,
   letter: `
-    <svg class="quest-art-svg" viewBox="0 0 240 190" role="img" aria-label="A letter sealed with a heart">
-      <g stroke="#292746" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <rect fill="#FFF8DE" x="30" y="35" width="180" height="120" rx="12"/>
-        <path fill="#F0E2B6" d="M33 45l87 68 87-68"/>
-        <path fill="none" d="M34 151l64-61m108 61l-63-61"/>
-        <path fill="#E96D68" d="M120 111c-23-16-37 12 0 36 37-24 23-52 0-36z"/>
-      </g>
-    </svg>`
+  <svg class="quest-art-svg" viewBox="0 0 240 190" role="img" aria-label="A letter sealed with a heart" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="envelope-clip">
+      <rect x="30" y="35" width="180" height="120" rx="12" />
+    </clipPath>
+  </defs>
+
+  <g stroke="#292746" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect fill="#FFF8DE" x="30" y="35" width="180" height="120" rx="12" />
+
+    
+    <g clip-path="url(#envelope-clip)">
+      
+      <path fill="none" d="M32 153 L98 92 M208 153 L142 92" />
+      
+      <path fill="#F0E2B6" d="M30 35 L120 108 L210 35 Z" />
+    </g>
+
+    
+    <rect fill="none" x="30" y="35" width="180" height="120" rx="12" />
+
+    
+    <path fill="#E96D68" d="M120 86 c-22-16 -36 12 0 35 c36-23 22-51 0-35 z" />
+  </g>
+</svg>`,
+openLetter: `
+<svg class="quest-art-svg" viewBox="0 0 240 240" role="img" aria-label="An open letter with a heart" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <clipPath id="envelope-body-clip">
+      <rect x="30" y="85" width="180" height="120" rx="12" />
+    </clipPath>
+    
+    <clipPath id="letter-top-clip">
+      <rect x="30" y="0" width="180" height="90" />
+    </clipPath>
+  </defs>
+
+  <g stroke="#292746" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path fill="#F0E2B6" d="M31 92 L113 18 Q120 12 127 18 L209 92 Z" />
+
+    
+    <rect fill="#E5D39E" x="30" y="85" width="180" height="120" rx="12" />
+
+    
+    <g clip-path="url(#letter-top-clip)">
+      <rect fill="#FFFFFF" x="50" y="42" width="140" height="120" rx="8" />
+    </g>
+
+    
+    <g clip-path="url(#envelope-body-clip)">
+      
+      <rect fill="#FFFFFF" x="50" y="42" width="140" height="120" rx="8" />
+      
+      <path fill="#FFF8DE" d="M30 85 L105 148 L30 205 Z" />
+      <path fill="#FFF8DE" d="M210 85 L135 148 L210 205 Z" />
+      
+      <path fill="#FFF8DE" d="M30 205 L102 142 Q120 128 138 142 L210 205 Z" />
+    </g>
+
+    
+    <rect fill="none" x="30" y="85" width="180" height="120" rx="12" />
+
+    
+    <path fill="#E96D68" d="M120 76 c-20-14 -33 11 0 32 c33-21 20-46 0-32 z" />
+  </g>
+</svg>`
 };
 
 function renderQuestArt() {

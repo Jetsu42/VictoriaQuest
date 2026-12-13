@@ -55,12 +55,15 @@ const questArt = {
 
     
     <path fill="#F2C84B" d="M106 62L84 26l39 22zm88 0l22-36-39 22z" />
+    <path fill="#A66CCB" d="M138 48l12-22 12 22z" />
 
     
     <path fill="#7246A3" d="M150 44c38 0 64 28 64 66 0 14-3 26-8 36 12 16 16 42 4 64-15 27-46 36-60 36s-45-9-60-36c-12-22-8-48 4-64-5-10-8-22-8-36 0-38 26-66 64-66z" />
 
     
-    <path fill="#A66CCB" d="M114 66c10-16 62-16 72 0-16-6-56-6-72 0z" />
+    <ellipse fill="#A66CCB" stroke="none" cx="150" cy="66" rx="8" ry="5" />
+    <ellipse fill="#A66CCB" stroke="none" cx="134" cy="73" rx="6" ry="4" />
+    <ellipse fill="#A66CCB" stroke="none" cx="166" cy="73" rx="6" ry="4" />
 
     
     <path fill="#F49B73" d="M112 146c18-10 58-10 76 0 14 22 10 58-14 74-14 9-34 9-48 0-24-16-28-52-14-74z" />
